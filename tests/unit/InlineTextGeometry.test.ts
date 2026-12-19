@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { inlineAvailableRect } from '../../src/editing/InlineTextBounds';
-import { inlineCaret, inlineOffsetAt, inlinePositionAt, inlineSelection, inlineTextRowAt, inlineTextRows } from '../../src/editing/InlineTextGeometry';
+import { inlineCaret, inlineDisplayRect, inlineOffsetAt, inlinePositionAt, inlineSelection, inlineTextRowAt, inlineTextRows } from '../../src/editing/InlineTextGeometry';
 import type { TextBlock } from '../../src/editing/types';
 import type { PreparedTextEditLayout } from '../../src/editing/TextEditApplier';
 
@@ -15,6 +15,20 @@ const prepared: PreparedTextEditLayout = {
 };
 
 describe('direct PDF editing geometry', () => {
+  it('centers the outline on the painted rows without moving the PDF layout frame', () => {
+    const frame = { x: 10, y: 18, width: 50, height: 22 };
+    const source = { ...block, rect: frame, lines: [28, 40].map(baseline => ({
+      ...block.lines[0], y: baseline - 10, baseline,
+    })) };
+    expect(inlineDisplayRect(source, frame)).toEqual({ ...frame, y: 20 });
+    const measured = structuredClone(prepared);
+    measured.layout.inkBounds = { x: 11, width: 45, y: 20.5, height: 21 };
+    expect(inlineDisplayRect(source, frame, measured)).toEqual({ ...frame, y: 20.5, height: 21 });
+    expect(frame).toEqual({ x: 10, y: 18, width: 50, height: 22 });
+    expect(inlineDisplayRect({ ...source, authoredLayout: true }, frame, measured)).toBe(frame);
+    expect(inlineDisplayRect(block, block.rect)).toBe(block.rect);
+  });
+
   it('distinguishes the start and end of adjacent rows at a soft-wrap offset', () => {
     const value = structuredClone(prepared);
     value.input.text = 'abcd';

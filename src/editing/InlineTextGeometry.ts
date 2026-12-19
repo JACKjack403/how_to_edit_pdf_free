@@ -1,5 +1,21 @@
 import type { PreparedTextEditLayout } from './TextEditApplier';
-import type { TextBlock } from './types';
+import type { TextBlock, TextRect } from './types';
+
+/** Hit area and dashed outline only. Layout, reflow and removal use the original PDF frame. */
+export function inlineDisplayRect(block: TextBlock, frame: TextRect, measured?: PreparedTextEditLayout): TextRect {
+  if (!block.editable || block.authoredLayout || !block.lines.length) return frame;
+  const first = block.lines[0], last = block.lines.at(-1)!;
+  // PDF.js reports the origin on the baseline. A detector frame ending
+  // there misses descenders and has too much whitespace above the first row.
+  if (Math.abs(block.rect.y + block.rect.height - last.baseline) > .01) return frame;
+  const ink = measured?.layout.inkBounds;
+  if (ink && ink.height > 0 && measured.layout.lines.every(line => line.text.trim())) {
+    return { ...frame, y: ink.y, height: ink.height };
+  }
+  // Before the preview arrives, align the frame with the caret's em box.
+  const top = first.baseline - .8 * first.height - block.rect.y;
+  return { ...frame, y: frame.y + top, height: Math.max(1, frame.height - top + .2 * last.height) };
+}
 
 /** Initial hit testing uses the original PDF item advances while the worker starts. */
 export function sourceInlineGeometry(block: TextBlock): PreparedTextEditLayout {

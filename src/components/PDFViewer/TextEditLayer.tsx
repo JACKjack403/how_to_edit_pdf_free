@@ -12,7 +12,7 @@ import { originalParagraphText } from '../../editing/ParagraphText';
 import type { TextBlock, TextLayoutOptions, TextRect } from '../../editing/types';
 import { getEffectiveRotation } from '../../core/PDFRenderer';
 import { mapViewportPoint, mapViewportRect } from '../../utils/viewportMapping';
-import { inlineCaret, inlineOffsetAt, inlinePositionAt, inlineSelection, inlineTextRowAt, inlineTextRows, sourceInlineGeometry, type InlineCaretAffinity } from '../../editing/InlineTextGeometry';
+import { inlineCaret, inlineDisplayRect, inlineOffsetAt, inlinePositionAt, inlineSelection, inlineTextRowAt, inlineTextRows, sourceInlineGeometry, type InlineCaretAffinity } from '../../editing/InlineTextGeometry';
 import { useInlineTextPreview } from './useInlineTextPreview';
 import { InlinePDFPreview } from './InlinePDFPreview';
 import './TextEditLayer.css';
@@ -63,7 +63,12 @@ export function TextEditLayer({ page, pageNumber, scale, rotation, onTextLayout 
     const mapped = mapViewportRect(rect, source, viewport);
     return { left: mapped.x, top: mapped.y, width: mapped.width, height: mapped.height };
   };
-  const blockStyle = (block: TextBlock) => rectStyle(preview?.textGeometry?.find(item => item.id === block.id && item.signature === JSON.stringify([block.text, layouts.get(block.id)]))?.rect ?? layouts.get(block.id)?.targetRect ?? block.rect);
+  const blockStyle = (block: TextBlock) => {
+    const layout = layouts.get(block.id);
+    const frame = preview?.textGeometry?.find(item => item.id === block.id && item.signature === JSON.stringify([block.text, layout]))?.rect
+      ?? layout?.targetRect ?? block.rect;
+    return rectStyle(layout?.targetRect ? frame : inlineDisplayRect(block, frame, preview?.geometry.get(block.id)));
+  };
 
   useEffect(() => {
     if (mode !== 'text' || hasBlocks) return;

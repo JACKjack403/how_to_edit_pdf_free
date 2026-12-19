@@ -273,6 +273,20 @@ describe('print colors', () => {
 describe('reading order and stacking', () => {
   const order = (data: ArrayBuffer) => pageText(data).split('\n').map(item => item.trim()).filter(Boolean);
 
+  it('paints a replacement above a nested slide background but below later page artwork', async () => {
+    const form = (body: string, resources: string) =>
+      `<< /Type /XObject /Subtype /Form /BBox [0 0 400 400] /Resources << ${resources} >> /Length ${body.length} >>\nstream\n${body}\nendstream`;
+    const data = pdf('q /Outer Do Q\n1 0 0 rg 40 290 10 24 re f', '/XObject << /Outer 6 0 R >>', [
+      form('/Slide Do', '/XObject << /Slide 7 0 R >>'),
+      form('1 g 0 0 400 400 re f 0 g\n' + row(300, 'Keep this word'), '/Font << /F1 5 0 R >>'),
+    ]);
+    const rows = detectRows(data);
+    const saved = await save(data, rows, [edit(rows[0], 'Keep word')]);
+    expect(pageText(saved)).toContain('Keep word');
+    expect(inkInBand(saved, 90, 104)[0]).toBeLessThan(128);
+    expect(pixelAt(saved, (pixels, w) => Array.from(pixels.slice((96*w+43)*3, (96*w+43)*3+3)))).toEqual([255, 0, 0]);
+  });
+
   it('keeps an edited row between its neighbors', async () => {
     const data = pdf([row(300, 'First row'), row(280, 'Second row'), row(260, 'Third row')].join('\n')), rows = detectRows(data);
     const saved = await save(data, rows, [edit(rows[1], 'Second row edited')]);

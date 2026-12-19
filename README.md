@@ -2,9 +2,14 @@
 
 在 Windows 独立窗口里改 PDF 原文、批注、整理页面和转换文件。可以选用本机中文字体，也可以把两版 PDF 并排比较，检查改动。
 
-**[下载 Windows x64 安装包](https://github.com/JACKjack403/how_to_edit_pdf_free/releases/download/v1.1.0/PDFEditor-1.1.0-Windows-x64-Setup.exe)**　·　[版本说明与 SHA-256 校验值](https://github.com/JACKjack403/how_to_edit_pdf_free/releases/tag/v1.1.0)　·　[反馈问题](https://github.com/JACKjack403/how_to_edit_pdf_free/issues)
+**[下载 Windows x64 安装包](https://github.com/JACKjack403/how_to_edit_pdf_free/releases/download/v1.1.1/PDFEditor-1.1.1-Windows-x64-Setup.exe)**　·　[版本说明与 SHA-256 校验值](https://github.com/JACKjack403/how_to_edit_pdf_free/releases/tag/v1.1.1)　·　[反馈问题](https://github.com/JACKjack403/how_to_edit_pdf_free/issues)
 
 ![打开中文示例 PDF，左侧为页面缩略图，顶部为常用编辑工具](docs/editor.png)
+
+## v1.1.1 修复内容
+
+- 修复部分带背景的 PDF 中，删除一个词后整段文字被背景遮住的问题。预览和导出使用相同的绘制顺序。
+- 修复编辑原文时蓝色虚线框偏高的问题。选框会根据字形的实际位置调整，原文排版保持不变。
 
 ## 安装与使用
 

@@ -1,7 +1,7 @@
 [Setup]
 AppId={{0527DF67-5BEF-4EFC-AA30-6906C205E7EC}
 AppName=PDF Editor Desktop
-AppVersion=1.1.0
+AppVersion=1.1.1
 AppPublisher=JACKjack403
 AppPublisherURL=https://github.com/JACKjack403/how_to_edit_pdf_free
 AppSupportURL=https://github.com/JACKjack403/how_to_edit_pdf_free/issues
@@ -13,7 +13,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 UninstallDisplayIcon={app}\PDFEditor.exe
 SetupIconFile=..\work\app.ico
 OutputDir=..\release
-OutputBaseFilename=PDFEditor-1.1.0-Windows-x64-Setup
+OutputBaseFilename=PDFEditor-1.1.1-Windows-x64-Setup
 Compression=lzma2/fast
 SolidCompression=yes
 WizardStyle=modern

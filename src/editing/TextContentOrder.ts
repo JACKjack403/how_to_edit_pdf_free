@@ -88,7 +88,10 @@ export function placeTextAnchors(engine: Engine, document: PDFDocument, page: PD
             try {
               const local = matrix.isArray() && matrix.length === 6 ? Array.from({ length: 6 }, (_, position) => { const item = matrix.get(position); try { return item.asNumber(); } finally { item.destroy(); } }) as ImageMatrix : identityMatrix();
               const buffer = form.readStream();
-              try { scan(contentText(buffer.asUint8Array()), nested.isDictionary() ? nested : scope, multiplyMatrix(ctm, local), depth + 1, atOffset ?? command.start); }
+              // A nested Form can paint an opaque slide behind its own text.
+              // Put the replacement just after the outer invocation, still
+              // before any foreground objects that follow it on this page.
+              try { scan(contentText(buffer.asUint8Array()), nested.isDictionary() ? nested : scope, multiplyMatrix(ctm, local), depth + 1, atOffset ?? command.end); }
               finally { buffer.destroy(); }
             } finally { matrix.destroy(); nested.destroy(); }
           }
@@ -101,7 +104,7 @@ export function placeTextAnchors(engine: Engine, document: PDFDocument, page: PD
     scan(text, resources, identityMatrix(), 0);
     for (const [id, offset] of sharedRuns) if (!offsets.has(id)) offsets.set(id, offset);
     if (!offsets.size) return found;
-    const inserts = targets.flatMap((target, index) => offsets.has(target.id) ? [{ offset: offsets.get(target.id)!, index, id: target.id }] : []).sort((a, b) => b.offset - a.offset);
+    const inserts = targets.flatMap((target, index) => offsets.has(target.id) ? [{ offset: offsets.get(target.id)!, index, id: target.id }] : []).sort((a, b) => b.offset - a.offset || b.index - a.index);
     let marked = text;
     for (const item of inserts) { marked = `${marked.slice(0, item.offset)}/${anchorName(item.index)} MP\n${marked.slice(item.offset)}`; found.set(item.id, item.index); }
     const stream = document.addStream(contentBytes(marked), {});
