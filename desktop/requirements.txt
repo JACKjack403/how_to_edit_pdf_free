@@ -1,0 +1,8 @@
+pymupdf>=1.26,<1.29
+pdf2docx>=0.5.10
+opencv-python-headless
+numpy
+openpyxl
+fonttools
+pywin32
+python-pptx

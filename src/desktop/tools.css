@@ -1,0 +1,41 @@
+.dt-tools{margin:auto;padding:0;border:1px solid var(--gray-6);background:var(--color-panel-solid);color:var(--gray-12);border-radius:16px;width:min(830px,96vw);box-shadow:0 18px 80px #00153340;font-size:14px;max-height:94dvh}
+.dt-tools::backdrop{background:#0b172954}
+.dt-tools header,.dt-tools h2,.dt-tools button,.dt-tools fieldset label,.dt-file,.dt-result>div{display:flex;align-items:center;gap:10px}
+.dt-tools header{justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--gray-5);font-size:16px}
+.dt-body{display:grid;grid-template-columns:207px 1fr;height:min(555px,calc(94dvh - 64px))}
+.dt-body nav{background:var(--gray-2);padding:12px;border-right:1px solid var(--gray-5);overflow:auto}
+.dt-body section{padding:30px;min-width:0;overflow:auto}
+.dt-tools button,.dt-tools input:not([type=checkbox]),.dt-tools select,.dt-tools input::file-selector-button{border:1px solid var(--gray-6);border-radius:8px;color:inherit;background:var(--gray-1);font:inherit;padding:8px 12px;max-width:100%}
+.dt-tools button,.dt-tools input::file-selector-button{cursor:pointer;justify-content:center;font-weight:500}
+.dt-tools button:disabled{opacity:.5;cursor:default}
+.dt-tools header button,.dt-tools nav button{background:transparent;border:0}
+.dt-tools nav button{padding:12px;width:100%;margin-bottom:2px;justify-content:flex-start}
+.dt-tools button:hover:enabled{background:var(--gray-4)}
+.dt-tools button[aria-pressed=true],.dt-tools button[aria-pressed=true]:hover{background:var(--accent-3);color:var(--accent-11);font-weight:600}
+.dt-tools h2{font-size:20px;margin:0 0 10px}
+.dt-tools h2 svg{color:var(--accent-11)}
+.dt-tools p,.dt-tools small{line-height:1.65;color:var(--gray-11);margin:8px 0 18px}
+.dt-file{justify-content:space-between;border-block:1px solid var(--gray-5);padding:12px 0;margin:18px 0}
+.dt-file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dt-file b{white-space:nowrap;font-weight:500;color:var(--gray-11)}
+.dt-tools fieldset{display:grid;gap:17px;justify-items:start;border:0;min-width:0;margin:22px 0;padding:0}
+.dt-tools fieldset label{flex-wrap:wrap}
+.dt-tools .dt-choose{width:100%;flex-direction:column;align-items:flex-start}
+.dt-tools .dt-choose input{width:100%;background:var(--gray-2);border-style:dashed;padding:16px}
+.dt-tools input::file-selector-button{margin-right:12px}
+.dt-tools input[type=number]{width:120px}
+.dt-tools button.dt-primary{background:#1263bf;color:white;border-color:#1263bf}
+.dt-tools button.dt-primary:enabled:hover{background:#0e51a0}
+.dt-tools .dt-delete,.dt-tools p[role=alert]{color:light-dark(#b8202a,#ff9c9c)}
+.dt-tools .dt-delete{margin-top:12px}
+.dt-result{background:var(--accent-3);padding:18px;border-radius:12px;overflow-wrap:anywhere}
+.dt-result>div{flex-wrap:wrap}
+.dt-blanks{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.dt-blanks label{display:grid;gap:5px;background:var(--gray-3);border-radius:8px;padding:8px;cursor:pointer}
+.dt-blanks label:has(:checked){box-shadow:inset 0 0 0 2px var(--accent-9)}
+.dt-blanks img{width:100%;height:120px;object-fit:contain}
+.dt-blanks small{margin:0}
+.dt-spin{animation:dt-rotate 1s linear infinite}
+@keyframes dt-rotate{to{transform:rotate(360deg)}}
+.font-manager-content :is(input[type=search],select[size]){border:1px solid var(--gray-6);border-radius:6px;padding:6px;background:var(--gray-1);color:inherit}
+@media(max-width:660px){.dt-body{grid-template-columns:1fr;grid-template-rows:auto 1fr}.dt-body nav{display:flex;padding:6px}.dt-body nav button{white-space:nowrap;width:auto}.dt-body section{padding:16px}}

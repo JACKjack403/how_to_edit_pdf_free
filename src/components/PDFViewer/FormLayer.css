@@ -1,0 +1,260 @@
+/**
+ * Styles for form fields rendered on PDF pages
+ */
+
+.form-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.form-field {
+  position: absolute;
+  pointer-events: auto;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Text inputs */
+.form-field-text {
+  background: light-dark(rgba(255, 255, 255, 0.9), #18191ce6);
+  border: 1px solid light-dark(#999, #5a5c5f);
+  padding: 2px 4px;
+  color: light-dark(#000, #edeef1);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-field-text:focus {
+  border-color: var(--accent-9, #3b82f6);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+}
+
+.form-field-text.active {
+  border-color: var(--accent-9, #3b82f6);
+}
+
+.form-field-text:read-only {
+  background: light-dark(rgba(240, 240, 240, 0.9), #212326e6);
+  cursor: default;
+}
+
+.form-field-text.required:not(:focus):invalid,
+.form-field-text.required:not(:focus)[value=""] {
+  border-color: #f59e0b;
+}
+
+/* Textarea (multiline text) */
+textarea.form-field-text {
+  resize: none;
+  overflow: auto;
+  line-height: 1.3;
+}
+
+/* Checkboxes */
+.form-field-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: light-dark(rgba(255, 255, 255, 0.9), #18191ce6);
+  border: 1px solid light-dark(#999, #5a5c5f);
+}
+
+.form-field-checkbox input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: inherit;
+}
+
+.form-field-checkbox .checkbox-visual {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-field-checkbox input:checked + .checkbox-visual::after {
+  content: '✓';
+  font-size: inherit;
+  color: light-dark(#000, #edeef1);
+  font-weight: bold;
+}
+
+.form-field-checkbox:hover {
+  border-color: var(--accent-9, #3b82f6);
+}
+
+.form-field-checkbox input:focus + .checkbox-visual {
+  outline: 2px solid rgba(59, 130, 246, 0.5);
+  outline-offset: -2px;
+}
+
+/* Radio buttons */
+.form-field-radio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: light-dark(rgba(255, 255, 255, 0.9), #18191ce6);
+  border: 1px solid light-dark(#999, #5a5c5f);
+  border-radius: 50%;
+}
+
+.form-field-radio input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: inherit;
+}
+
+.form-field-radio .radio-visual {
+  width: 60%;
+  height: 60%;
+  border-radius: 50%;
+  background: transparent;
+  transition: background 0.15s;
+}
+
+.form-field-radio input:checked + .radio-visual {
+  background: #000;
+}
+
+.form-field-radio:hover {
+  border-color: var(--accent-9, #3b82f6);
+}
+
+.form-field-radio input:focus + .radio-visual {
+  outline: 2px solid rgba(59, 130, 246, 0.5);
+  outline-offset: 2px;
+}
+
+/* Dropdowns */
+.form-field-dropdown,
+.form-field-listbox {
+  background: light-dark(rgba(255, 255, 255, 0.9), #18191ce6);
+  border: 1px solid light-dark(#999, #5a5c5f);
+  color: light-dark(#000, #edeef1);
+  padding: 1px 2px;
+  cursor: pointer;
+  outline: none;
+}
+
+.form-field-dropdown:focus,
+.form-field-listbox:focus {
+  border-color: var(--accent-9, #3b82f6);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+}
+
+.form-field-dropdown:disabled,
+.form-field-listbox:disabled {
+  background: light-dark(rgba(240, 240, 240, 0.9), #212326e6);
+  cursor: default;
+}
+
+.form-field-listbox {
+  overflow: auto;
+}
+
+/* Signature fields */
+.form-field-signature {
+  background: light-dark(rgba(255, 255, 240, 0.9), #2b2a0de6);
+  border: 1px dashed light-dark(#999, #5a5c5f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.form-field-signature:hover {
+  border-color: var(--accent-9, #3b82f6);
+  background: light-dark(rgba(255, 255, 230, 0.95), #2b2a0df2);
+}
+
+.signature-empty {
+  color: light-dark(#666, #abacaf);
+  font-style: italic;
+}
+
+.signature-signed {
+  color: light-dark(#059669, #56ca9a);
+  font-weight: 500;
+}
+
+/* Buttons */
+.form-field-button {
+  background: linear-gradient(180deg, light-dark(#f0f0f0, #212326) 0%, light-dark(#d0d0d0, #37393c) 100%);
+  border: 1px solid light-dark(#999, #5a5c5f);
+  color: light-dark(#000, #edeef1);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+}
+
+.form-field-button:hover:not(:disabled) {
+  background: linear-gradient(180deg, light-dark(#e0e0e0, #2c2e31) 0%, light-dark(#c0c0c0, #434448) 100%);
+}
+
+.form-field-button:active:not(:disabled) {
+  background: linear-gradient(180deg, light-dark(#c0c0c0, #434448) 0%, light-dark(#d0d0d0, #37393c) 100%);
+}
+
+.form-field-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Field states */
+.form-field.required::after {
+  content: '*';
+  position: absolute;
+  top: -2px;
+  right: -8px;
+  color: light-dark(#ef4444, #fc8c84);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Hide required indicator for checkbox/radio */
+.form-field-checkbox.required::after,
+.form-field-radio.required::after {
+  display: none;
+}
+
+/* Native, passive widget artwork stays on the PDF canvas. Keep its accessible
+   control and text selection without painting another background over it. */
+.form-field-native-appearance,
+.form-field-native-appearance:hover,
+.form-field-native-appearance:read-only,
+.form-field-native-appearance:disabled {
+  background: transparent;
+  border-color: transparent;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.form-field-native-appearance .checkbox-visual,
+.form-field-native-appearance .radio-visual,
+.form-field-native-appearance .signature-signed,
+.form-field-native-appearance .signature-empty {
+  visibility: hidden;
+}
+
+.form-field-native-appearance:focus-visible {
+  outline: 2px solid var(--accent-9, #3b82f6);
+  outline-offset: 1px;
+}

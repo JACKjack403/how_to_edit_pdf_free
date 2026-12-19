@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF Editor</title>
+    <meta name="description" content="Free, open-source PDF editor that runs in your browser: edit text and images, annotate, sign, fill forms and organize pages without uploading your files. 免费开源的浏览器端 PDF 编辑器：无需上传即可编辑、批注、签名、填写表单和整理页面。" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#2c3039" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!--
+      Apply saved preferences before the first paint, so a forced theme never
+      flashes the other one and assistive technology gets the right language.
+      Keep the keys and colors in sync with src/store/themeStore.ts and src/i18n/locale.ts.
+    -->
+    <script>
+      (function () {
+        var root = document.documentElement, locale = null;
+        try {
+          var theme = localStorage.getItem('pdf-editor.theme');
+          if (theme === 'light' || theme === 'dark') {
+            root.setAttribute('data-theme', theme);
+            var metas = document.querySelectorAll('meta[name="theme-color"]');
+            for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', theme === 'dark' ? '#2c3039' : '#ffffff');
+          }
+          locale = localStorage.getItem('pdf-editor.locale');
+        } catch (error) { /* Storage can be unavailable; defaults still work. */ }
+        if (locale !== 'en' && locale !== 'zh-CN') locale = /^zh/i.test(navigator.language || '') ? 'zh-CN' : 'en';
+        root.lang = locale;
+        if (locale === 'zh-CN') document.title = 'PDF 编辑器';
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>PDF Editor needs JavaScript. PDF 编辑器需要启用 JavaScript。</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

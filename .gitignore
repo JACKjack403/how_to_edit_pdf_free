@@ -1,0 +1,48 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+CLAUDE.md
+BUG_REPORT.md
+TEXTBOX_PROMPT.md
+IMAGE_INSERT_SPEC.md
+node_modules
+dist
+dist-ssr
+playwright-report
+test-results
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local Netlify folder
+.netlify
+
+# Local project notes
+/docs/architecture.zh.md
+/docs/product-roadmap.zh.md
+
+# Local builds, profiles and desktop credentials
+/work/
+/release/
+.env*
+*.pfx
+*.pem
+*.key
+__pycache__/
+*.pyc
+/PDFEditor.exe
