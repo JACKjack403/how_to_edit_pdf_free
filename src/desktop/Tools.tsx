@@ -1,14 +1,16 @@
 import { t } from '../i18n';
 import {useEffect,useRef,useState} from 'react';
-import {Type,Columns2,FileMinus2,Images,FileText,Table2,ScanLine,LayoutGrid,Minimize2,FileInput,X,Download,ArrowUpRight,LoaderCircle} from 'lucide-react';
+import {Type,Columns2,FileMinus2,Images,FileText,Table2,ScanLine,LayoutGrid,Minimize2,FileInput,LockKeyholeOpen,X,Download,ArrowUpRight,LoaderCircle} from 'lucide-react';
 import {requestTool} from './api';
 import {SystemFonts} from './SystemFonts';
+import {BatchExport} from './BatchExport';
 import './tools.css';
 
 const items=[
   ['fonts','系统字体',Type,'从这台电脑选择字体，添加后可在「编辑文本」的字体列表中选用。',''],
   ['compare','版本对比',Columns2,'选择另一份 PDF。逐页匹配后并排标记可见差异，生成对比报告。','pdf'],
   ['blank','清理空白页',FileMinus2,'先检测再勾选。含文字、表单、批注或链接的页面会保留。删除后可撤销。',''],
+  ['batch','批量移除打开密码',LockKeyholeOpen,'可以混选。只导出需要打开密码的 PDF，自动跳过无密码文件，原件保持不变。',''],
   ['images','提取图片',Images,'按页提取内嵌位图并打包成 ZIP，共用的资源只导出一次。','zip'],
   ['word','PDF 转 Word',FileText,'将文字、表格与图片转换为可编辑的 DOCX。扫描件建议先做 OCR。','docx'],
   ['excel','表格转 Excel',Table2,'识别有边框或按列对齐的文字表格，每个表格导出到单独的工作表。','xlsx'],
@@ -35,7 +37,7 @@ export default function DesktopTools({active,pages,name,close,prepare,remove,ope
   const [busy,setBusy]=useState(false),[error,setError]=useState(''),[result,setResult]=useState<Result>();
   const [blanks,setBlanks]=useState<Candidate[]>(),[picked,setPicked]=useState<number[]>([]);
   const controller=useRef<AbortController|null>(null);
-  const needsPdf=tool!=='office'&&tool!=='fonts';
+  const needsPdf=tool!=='batch'&&tool!=='office'&&tool!=='fonts';
   useEffect(()=>{
     const el=dialog.current;el?.showModal();
     return ()=>{controller.current?.abort();el?.close();};
@@ -84,15 +86,16 @@ export default function DesktopTools({active,pages,name,close,prepare,remove,ope
     catch(e){setError(e instanceof Error?e.message:String(e));}
     finally{setBusy(false);}
   }
-  return <dialog className="dt-tools" ref={dialog} aria-label="桌面工具" onCancel={e=>{e.preventDefault();close();}} onKeyDown={e=>e.stopPropagation()}>
-    <header><strong>桌面工具</strong><button onClick={close} aria-label="关闭桌面工具"><X size={19}/></button></header>
+  return <dialog className="dt-tools" ref={dialog} aria-label="桌面工具" onCancel={e=>{e.preventDefault();if(!busy||tool!=='batch')close();}} onKeyDown={e=>e.stopPropagation()}>
+    <header><strong>桌面工具</strong><button disabled={busy&&tool==='batch'} onClick={close} aria-label="关闭桌面工具"><X size={19}/></button></header>
     <div className="dt-body">
       <nav>{items.map(([id,label,Symbol])=><button key={id} disabled={busy} aria-pressed={id===tool} onClick={()=>select(id)}><Symbol size={17}/>{label}</button>)}</nav>
       <section>
         <h2><Icon size={22}/>{title}</h2><p>{desc}</p>
         {needsPdf&&<div className="dt-file">{active?<><span title={name}>{name}</span><b>{pages} 页</b></>:'请先关闭此窗口并打开一份 PDF。'}</div>}
         {tool==='fonts'&&<SystemFonts/>}
-        {(!needsPdf||active)&&tool!=='fonts'&&<>
+        {tool==='batch'&&<BatchExport busy={busy} setBusy={setBusy}/>}
+        {(!needsPdf||active)&&tool!=='fonts'&&tool!=='batch'&&<>
           <fieldset disabled={busy} key={tool}>
             {(tool==='compare'||tool==='office')&&<label className="dt-choose">{tool==='compare'?'选择对比文档':'选择 Office 文件'}
               <input aria-label={tool==='compare'?'选择对比文档':'选择 Office 文件'} type="file" accept={tool==='compare'?'.pdf':'.doc,.docx,.xls,.xlsx,.ppt,.pptx'} onChange={e=>{clear();setOther(e.target.files?.[0]);}}/>

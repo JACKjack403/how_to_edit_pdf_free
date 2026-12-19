@@ -24,15 +24,17 @@ npm.cmd run check:i18n
 npm.cmd run test:run -- --maxWorkers=3
 .\PDFEditor.exe --check | Out-Null
 Get-Content work\window-check.txt
+.\work\python\python.exe -B -X utf8 desktop\test_batch.py
 .\work\python\python.exe -B -X utf8 desktop\verify.py --office
 node desktop\desktop-check.cjs
 ~~~
 
-窗口自检在独立配置中验证 10 个入口和系统字体，退出码应为 0。verify.py 在 work/samples 生成演示文件。省略 `--office` 可跳过 Office 自动化。最后一项端到端检查还需要本机 Chrome、微软雅黑和 Word，并使用上一步的样例。请勿将 work、配置文件、私人 PDF 和日志提交到仓库。
+窗口自检在独立配置中验证 11 个入口和系统字体，退出码应为 0。verify.py 在 work/samples 生成演示文件。省略 `--office` 可跳过 Office 自动化。最后一项端到端检查还需要本机 Chrome、微软雅黑和 Word，并使用上一步的样例。请勿将 work、配置文件、私人 PDF 和日志提交到仓库。
 
 ## 模块
 
 - desktop/Window.cs 创建 WebView2 窗口，并为本次会话启动本机服务。服务优先使用 127.0.0.1 上的 42197 端口，被占用时改用空闲端口。
 - desktop/server.py 提供 dist 静态页面，并对工具请求校验来源和临时密钥。直接启动 Vite 仅提供基础编辑器。
 - desktop/tools_local.py 负责字体、页面对比、空白页检测、批量提图、转换与排版。desktop/office.py 使用单独进程调用本机 Office。
+- desktop/batch_pdf.py 使用 Windows 文件夹选择器指定输出位置。逐份校验打开密码与文档权限，按独占创建模式保存副本。测试使用临时生成的文档。
 - src/desktop 接入现有编辑器的导出和撤销流程。安装构建保留第三方声明，详见 [来源说明](../THIRD_PARTY.md)。

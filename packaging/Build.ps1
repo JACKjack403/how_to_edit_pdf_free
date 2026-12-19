@@ -41,6 +41,6 @@ if (!$SkipInstaller) {
     Expand-Pinned inno 'https://api.nuget.org/v3-flatcontainer/tools.innosetup/6.7.3/tools.innosetup.6.7.3.nupkg' 'F780898E402FF80612CC8D9FCB8C6E02932BD1CB4C900FFDAA31F9341CFB49F4' work/inno
     & .\work\inno\tools\ISCC.exe /Qp packaging\Windows.iss
     Confirm-Step 'build setup'
-    $exe = Get-Item -LiteralPath 'release\PDFEditor-1.0.0-Windows-x64-Setup.exe'
+    $exe = Get-Item -LiteralPath 'release\PDFEditor-1.1.0-Windows-x64-Setup.exe'
     Set-Content -LiteralPath "$root\release\SHA256SUMS.txt" -Encoding ascii -Value ((Get-FileHash -LiteralPath $exe.FullName).Hash.ToLowerInvariant() + '  ' + $exe.Name)
 }

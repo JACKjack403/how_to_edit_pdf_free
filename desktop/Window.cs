@@ -79,6 +79,7 @@ class Editor : Form {
                 CreateNoWindow=true,UseShellExecute=false,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true
             };
             var log=check?@"work\check-server.log":@"work\server.log";
+            info.EnvironmentVariables["PDF_EDITOR_HWND"]=Handle.ToInt64().ToString();
             server=Process.Start(info);
             server.ErrorDataReceived+=delegate(object o,DataReceivedEventArgs e){if(e.Data!=null)try{File.AppendAllText(log,e.Data+Environment.NewLine);}catch(IOException){}};
             server.BeginErrorReadLine();
@@ -111,7 +112,11 @@ class Editor : Form {
                         await core.ExecuteScriptAsync("document.querySelector('[aria-label=\"桌面工具\"]').click()");
                         await Task.Delay(900);
                         var result=await core.ExecuteScriptAsync("document.querySelectorAll('.dt-tools nav button').length");
-                        if(result!="10")throw new Exception("Desktop tools not found: "+result);
+                        if(result!="11")throw new Exception("Desktop tools not found: "+result);
+                        await core.ExecuteScriptAsync("document.querySelectorAll('.dt-tools nav button')[3].click()");
+                        await Task.Delay(250);
+                        if(await core.ExecuteScriptAsync("!!document.querySelector('.dt-batch input[webkitdirectory]')")!="true")
+                            throw new Exception("Batch folder selection not found.");
                         using(var fs=File.Create(@"work\window-check.png")) await core.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,fs);
                         await core.ExecuteScriptAsync("document.querySelector('.dt-tools nav button').click()");
                         var fontCount="0";

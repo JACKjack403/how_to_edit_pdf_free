@@ -1,7 +1,7 @@
 [Setup]
 AppId={{0527DF67-5BEF-4EFC-AA30-6906C205E7EC}
 AppName=PDF Editor Desktop
-AppVersion=1.0.0
+AppVersion=1.1.0
 AppPublisher=JACKjack403
 AppPublisherURL=https://github.com/JACKjack403/how_to_edit_pdf_free
 AppSupportURL=https://github.com/JACKjack403/how_to_edit_pdf_free/issues
@@ -13,7 +13,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 UninstallDisplayIcon={app}\PDFEditor.exe
 SetupIconFile=..\work\app.ico
 OutputDir=..\release
-OutputBaseFilename=PDFEditor-1.0.0-Windows-x64-Setup
+OutputBaseFilename=PDFEditor-1.1.0-Windows-x64-Setup
 Compression=lzma2/fast
 SolidCompression=yes
 WizardStyle=modern
@@ -36,6 +36,7 @@ Source: "..\dist\*"; DestDir: "{app}\dist"; Flags: recursesubdirs ignoreversion
 Source: "..\desktop\server.py"; DestDir: "{app}\desktop"; Flags: ignoreversion
 Source: "..\desktop\tools_local.py"; DestDir: "{app}\desktop"; Flags: ignoreversion
 Source: "..\desktop\office.py"; DestDir: "{app}\desktop"; Flags: ignoreversion
+Source: "..\desktop\batch_pdf.py"; DestDir: "{app}\desktop"; Flags: ignoreversion
 Source: "..\work\native\*"; DestDir: "{app}\work\native"; Flags: ignoreversion
 Source: "..\work\python\*"; DestDir: "{app}\work\python"; Excludes: "__pycache__,*.pyc,*.pyo,\Lib\site-packages\bin,\Lib\site-packages\share,opencv_videoio_ffmpeg*.dll,pythonwin.exe,pythonservice.exe"; Flags: recursesubdirs ignoreversion
 Source: "..\work\ThirdParty.txt"; DestDir: "{app}"; Flags: ignoreversion

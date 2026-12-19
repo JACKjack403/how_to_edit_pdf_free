@@ -11,6 +11,8 @@ MAX=512*1024**2
 MIME={'.js':'application/javascript','.wasm':'application/wasm','.mjs':'application/javascript','.css':'text/css','.woff2':'font/woff2','.html':'text/html; charset=utf-8'}
 def job(action,params,body):
 
+    if action in ('batch-folder','batch-probe','batch-export'):
+        return batch.handle(action, body), ''
     import tools_local as t
     if action=='fonts': return [v[0] for v in t.system_fonts()],''
     if action=='font': return t.font_bytes(int(params['id'])),''
@@ -91,6 +93,8 @@ if __name__=='__main__':
     import contextlib
     with contextlib.redirect_stdout(sys.stderr):
         import tools_local, openpyxl, pdf2docx
+        from batch_pdf import BatchPDF
+        batch = BatchPDF()
     if not (ROOT/'index.html').exists(): sys.exit('Missing PDF-Editor/dist')
     # Windows can route requests to the wrong listener when SO_REUSEADDR
     # is enabled. Claim a private port before sending the session key.

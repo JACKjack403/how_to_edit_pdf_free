@@ -1,7 +1,7 @@
 import { useLocale, t } from "../../i18n";
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { FilePenLine, LayoutGrid } from 'lucide-react';
+import { LayoutGrid } from 'lucide-react';
 import { LanguageSwitcher } from '../Workspace/LanguageSwitcher';
 import { ThemeSwitcher } from '../Workspace/ThemeSwitcher';
 import { useDocumentSessionStore } from '../../store/documentSession';
@@ -336,7 +336,7 @@ export function MainToolbar({
 </div>;
   return <>
     <header className={`main-toolbar${hasDocument ? ' has-document' : ''}`} aria-busy={isSaving}>
-      <div className="app-brand"><span className="app-brand-icon"><FilePenLine size={22} /></span><span>{t("m.pdf.editor.3bb8b8")}</span></div>
+      <div className="app-brand"><img className="app-brand-icon" src={import.meta.env.BASE_URL + "favicon.svg"} alt="" /><span>{t("m.pdf.editor.3bb8b8")}</span></div>
       {/* Sidebar toggle */}
       {hasDocument && (
         <>
