@@ -1,8 +1,12 @@
 # PDF Editor Desktop · 免费 PDF 编辑器
 
-在 Windows 独立窗口里改 PDF 原文、批注、整理页面和转换文件。可以选用本机中文字体，也可以把两版 PDF 并排比较，检查改动。
+[中文使用指南](#安装与使用) · [English guide](#english)
 
-**[下载 Windows x64 安装包](https://github.com/JACKjack403/how_to_edit_pdf_free/releases/download/v1.1.1/PDFEditor-1.1.1-Windows-x64-Setup.exe)**　·　[版本说明与 SHA-256 校验值](https://github.com/JACKjack403/how_to_edit_pdf_free/releases/tag/v1.1.1)　·　[反馈问题](https://github.com/JACKjack403/how_to_edit_pdf_free/issues)
+在 Windows 上直接修改 PDF 里的文字和图片，用本机中文字体补字，再把修改前后的文件并排对比。还可以给扫描件加上可搜索的文字层，或把表格提取到 Excel。
+
+Edit text and images in a PDF on Windows, use installed Chinese fonts and compare two revisions side by side. Make scans searchable with OCR or extract tables into Excel.
+
+**[下载 Windows x64 安装包 / Download for Windows x64](https://github.com/JACKjack403/how_to_edit_pdf_free/releases/download/v1.1.1/PDFEditor-1.1.1-Windows-x64-Setup.exe)**　·　[版本说明与 SHA-256 校验值](https://github.com/JACKjack403/how_to_edit_pdf_free/releases/tag/v1.1.1)　·　[反馈问题](https://github.com/JACKjack403/how_to_edit_pdf_free/issues)
 
 ![打开中文示例 PDF，左侧为页面缩略图，顶部为常用编辑工具](docs/editor.png)
 
@@ -60,3 +64,39 @@
 本项目是 [JhuoW/PDF-Editor](https://github.com/JhuoW/PDF-Editor) 的独立 Windows 衍生版，移植了 [BentoPDF](https://github.com/alam00000/bentopdf) 的部分处理逻辑。2026-12-19 的修改包括桌面窗口、本地处理服务、十一组桌面工具、深色主题和底栏调整。保留上游作者的权利和许可声明。
 
 [从源码构建](desktop/README.md)　·　[第三方组件及上游版本](THIRD_PARTY.md)　·　[GNU AGPL v3](LICENSE)
+
+## English
+
+### Install and edit your first PDF
+
+[Download the Windows x64 installer](https://github.com/JACKjack403/how_to_edit_pdf_free/releases/download/v1.1.1/PDFEditor-1.1.1-Windows-x64-Setup.exe) · [Release notes and SHA-256 checksum](https://github.com/JACKjack403/how_to_edit_pdf_free/releases/tag/v1.1.1) · [Report an issue](https://github.com/JACKjack403/how_to_edit_pdf_free/issues)
+
+The desktop app runs on Windows 10 or 11 x64 with .NET Framework 4.8 and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). The unsigned installer includes Python. You do not need to install Node.js or Python separately.
+
+1. Install the app for your Windows account and open **PDF Editor Desktop** from the Start menu.
+2. Open a PDF, choose 编辑 → 编辑文本 (Edit → Edit text) and select the text you want to change. Save a copy so you can compare it with the original.
+3. Open 桌面工具 (Desktop tools) and choose 版本对比 (Compare versions). Select the other PDF to create a side-by-side report showing added, removed and changed pages.
+
+### Choose a tool
+
+| Task | What to use |
+| --- | --- |
+| Correct text or annotate a page | Edit existing text and images, add highlights and notes, draw a signature or fill in a form. You can import compatible Windows fonts that allow embedding. |
+| Clean up a scan | Straighten tilted pages before running English or Simplified Chinese OCR. Deskewing turns pages into images. OCR adds a searchable text layer and leaves the lettering in the image unchanged. |
+| Reorganize a document | Merge, split, crop or reorder pages. Review blank-page candidates as thumbnails before deleting them. Blank-page removal changes the current workspace and supports Ctrl+Z. |
+| Reuse content | Export a document to Word, save each detected table to a separate Excel sheet or extract embedded images as a ZIP. Table cells are saved as text to preserve leading zeros. Check layout and pagination after conversion. |
+| Prepare a printout | Fit 2, 4, 6 or 9 pages on an A4 sheet or arrange a booklet for double-sided printing and folding. |
+| Reduce file size | Enter a target in KB or MB. If the target cannot be reached, the tool returns the smallest result it produced. |
+| Convert Office files | Convert Word, Excel and PowerPoint files using the corresponding Microsoft Office desktop app installed on your PC. Only open trusted files. |
+
+### Export unlocked copies with a password
+
+Use 桌面工具 → 批量移除打开密码 to select PDFs or a folder, including subfolders. The tool skips files that open without a password. Supply a shared password or enter a different one for individual files. Restricted files require the owner password.
+
+Select an output folder and click 导出无密码副本. The originals stay intact. Failed files can be retried separately. Passwords are checked locally and cleared after the batch finishes. Only export files you have permission to process. Protect the unlocked copies and verify any digital signatures, which may become invalid when a PDF is rewritten.
+
+### Local files and privacy
+
+The desktop service listens on the loopback interface. No account is required. Recovery data, fonts and logs may remain in the installation folder under `work`. Keep that folder and screenshots containing personal information out of public issue reports. Desktop tools accept up to 512 MB of combined input per operation, subject to available memory.
+
+This Windows edition derives from [JhuoW/PDF-Editor](https://github.com/JhuoW/PDF-Editor) and incorporates processing logic from [BentoPDF](https://github.com/alam00000/bentopdf). See the [build guide](desktop/README.md), [third-party notices](THIRD_PARTY.md) and [GNU AGPL v3](LICENSE).
